@@ -1,0 +1,8 @@
+.DS_Store
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# A base completa não deve ser publicada
+cancelamentos.csv
+data/cancelamentos.csv
