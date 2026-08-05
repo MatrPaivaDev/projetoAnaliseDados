@@ -1,86 +1,94 @@
-# Projeto de Análise de Cancelamento de Clientes
+# Análise de cancelamento de clientes com Python
 
-Esse projeto visa analisar uma base de dados com mais de 800 mil clientes para responder as seguintes perguntas:
-1. Qual o percentual de cancelamento desses clientes?
-2. Quais os principais motivos que influênciam na taxa de cancelamento?
-3. Quais as medidas que podem ser propostas para diminuir essa quantidade de cancelamento?
-4. Qual o novo percentual de cancelamento caso as medidas propostas forem realizadas? 
+Projeto de análise exploratória para investigar padrões associados ao cancelamento de clientes e discutir possíveis ações de retenção.
 
-## Funcionalidades
+> **Transparência:** este é um **projeto guiado** desenvolvido durante o **curso Hashtag**. A empresa e os **dados fictícios** foram fornecidos para fins educacionais; portanto, não representam uma consultoria ou resultado empresarial real.
 
-- Realizar uma análise de forma eficiente.
-- Obter respostas úteis para a empresa.
-- Tornar os dados vísiveis.
+## Objetivo
 
-## Tecnologias Utilizadas
+A análise procura responder:
 
-- [Python 3.12.7](https://www.python.org)
+1. Qual é a proporção de clientes que cancelaram?
+2. Quais características aparecem associadas ao cancelamento?
+3. Que ações poderiam ser investigadas pela empresa?
+4. Como a taxa se comporta em um cenário exploratório com filtros?
 
-## Bibliotecas Utilizadas
+## Base de dados
 
-- [Pandas-2.2.3](https://pandas.pydata.org)
-- [plotly-5.24.1](https://plotly.com/python/)
+A base original possui 881.666 registros e 12 colunas:
 
-## Explicando o projeto
+- identificação e perfil do cliente;
+- tempo de relacionamento e frequência de uso;
+- ligações para o call center e dias de atraso;
+- tipo de assinatura e duração do contrato;
+- gasto total, última interação e indicação de cancelamento.
 
-O projeto visa solucionar um problema de alta taxa de cancelamento de uma empresa fictícia e para isso será necessário analisar uma base de dados de canelamento de clientes dessa empresa fictícia para extrair informações que cooperem para a solução desse problema.
+Para manter o repositório leve, a pasta `data/` contém uma amostra determinística de 5.000 registros completos, com as duas classes da variável `cancelou`. A base completa não é publicada neste repositório.
 
-Para obter êxito foi necessario dividir primeiramente o desafio em passo:
+## Etapas da análise
 
-### Passo 1: Importar a base de dados
+1. Carregamento e inspeção dos dados.
+2. Remoção do identificador da análise e tratamento de registros incompletos.
+3. Cálculo da distribuição de cancelamentos.
+4. Comparação visual de variáveis com a situação de cancelamento.
+5. Simulação descritiva de um subconjunto com regras relacionadas a contrato, atraso e atendimento.
 
-Para realizar esse passo foi necessário primeiramente fazer a imortação da biblioteca pandas que é uma ferramenta presente no Python que permite a leitura de diversos tipos de arquivos. 
-No caso da nossa base de dados se trata de um arquivo .csv que possui **CustomerID**, **idade**, **sexo**, **tempo_como_cliente**, **frequencia_uso**, **ligacoes_callcenter**, **dias_atraso**, **assinatura**, **duracao_contrato**, **total_gasto**, **meses_ultima_interacao**, **cancelou**. 
-Esses dados ao serem importados foram atribuídos a uma variável "tabela" para que pudesse serem salvos e acessados posteriormente. 
+## Principais observações da base original
 
-### Passo 2: Visualizar os dados (entender a base + identificar problemas)
+Na análise completa, 56,7% dos registros estavam marcados como cancelados. Os gráficos indicaram associações mais fortes com:
 
-Em seguida, com os dados já importados foi o momento de entender-los e identificar possiveis problemas. Tais problemas poderiam ser a presença de valores vazios, valores que não são úteis para a resolução do caso e/ou valores com o tipo de dado equivocado.
+- contratos mensais;
+- maior quantidade de ligações para o call center;
+- maior número de dias de atraso.
 
-### Passo 3: Descartar os dados que não são úteis para minha resolução
+Ao filtrar contratos mensais, atrasos acima de 20 dias e clientes com mais de quatro ligações, a proporção de cancelamentos no subconjunto restante foi de 18,4%. Isso corresponde a uma diferença de **38,3 pontos percentuais**.
 
-Identificado os problemas que foram: presença de valores vazios e uma coluna com informações não úteis, é o momento resolve-los. 
-No caso dos valores vazios por se tratar apenas de uma quantidade insignificante comparada com o todo, essas linhas com valores ausentes foram descartadas. Já a coluna de CustomerID foi removida pois ela não acrescenta nada a análise.
+Esse valor é apenas um **cenário simulado** por filtragem. Ele não demonstra que as medidas causariam a redução, pois clientes foram retirados do cálculo e não acompanhados após uma intervenção. Para testar impacto real, seriam necessários dados posteriores e um desenho de avaliação, como um experimento controlado.
 
-### Passo 4: Analisar os dados depois de limpos e começar o raciocinio 
+## Possíveis ações para investigação
 
-Com a tabela limpa devemos realizar as perguntas que visam solucionar o caso e buscar as respostas observando os dados.
-As perguntas a serem respondidas: 
-1. Qual o percentual de cancelamento desses clientes?
-2. Quais os principais motivos que influênciam na taxa de cancelamento?
-3. Quais as medidas que podem ser propostas para diminuir essa quantidade de cancelamento?
-4. Qual o novo percentual de cancelamento caso as medidas propostas forem realizadas? 
+- avaliar incentivos para contratos trimestrais e anuais;
+- criar alertas para clientes com recorrência de contatos no call center;
+- desenvolver uma abordagem preventiva para clientes com pagamentos em atraso.
 
-### Passo 5: Montar os gráficos para vê o que impacta no cancelamento. 
+Essas ações são hipóteses levantadas pela análise, não recomendações validadas causalmente.
 
-Com o intuito de auxiliar na análise foi utilizado a biblioteca plotly que possui a ferramenta de transformar os dados em diversos modelos de gráficos, no caso, foi escolhido o histograma para visualizar de forma clara e responder as perguntas. 
+## Tecnologias
 
+- Python 3.12
+- pandas
+- Plotly
+- Jupyter Notebook
 
-## Resultado
+## Como executar
 
-Analisando os gráficos foi possivel notar que a taxa de cancelamento está diretamente relacionada com três principais pontos que são: 
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+jupyter notebook notebooks/analise_cancelamentos.ipynb
+```
 
-* Duração do contrato;
+Execute o comando a partir da raiz deste projeto. Como o repositório utiliza uma amostra, os percentuais calculados no notebook podem apresentar pequenas diferenças em relação à base original.
 
-![Gráfico duracao_contrato x cancelou](duracao_contrato.png)
+## Estrutura
 
-* Número de ligações realizadas para o callcenter;
+```text
+.
+├── data/
+│   └── cancelamentos_amostra.csv
+├── notebooks/
+│   └── analise_cancelamentos.ipynb
+├── .gitignore
+├── LICENSE
+├── README.md
+└── requirements.txt
+```
 
-![Gráfico ligacoes_callcenter x cancelou](ligacoes_callcenter.png)
+## Créditos
 
-* Dias de atraso no pagamento. 
-
-![Gráfico dias_atraso x cancelou](dias_atraso.png)
-
-Diante disso foi proposto medidas para serem tomadas e reverter esse quadro, foram elas:
-* Modificar ou evitar o contrato mensal e incentivar (com desconto) os contratos anuais e trimestrais;
-* Criar um processo que quando um usuário já tiver realizado 3 ligações para o call center ascender um alerta vermelho
-* Entrar em contato com os clientes que já possuem 15 dias de atraso no pagamento.
-
->[!IMPORTANT]
->
->Colocando essa medidas em pratica a taxa de cancelamento reduz em cerca de 38% saindo de 56,7% para 18,4%. 
+Projeto educacional desenvolvido por Matheus Paiva com base em uma aula e nos materiais fornecidos pelo curso Hashtag.
 
 ## Licença
 
-Este projeto está licenciado sob a licença MIT. Você é livre para usá-lo, modificá-lo e distribuí-lo, desde que inclua a licença original em todos os arquivos redistribuídos.
+Distribuído sob a licença MIT. Consulte `LICENSE`.
